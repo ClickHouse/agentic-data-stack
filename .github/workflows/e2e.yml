@@ -27,7 +27,7 @@ jobs:
       # --wait blocks until every healthchecked service is healthy (mock-llm,
       # ClickHouse MCP, LibreChat, Langfuse, ...) and fails if any is unhealthy.
       - name: Launch stack (prod + e2e override) and wait for health
-        run: docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --wait --wait-timeout 600
+        run: bash scripts/ci-launch-stack.sh -f docker-compose.yml -f docker-compose.e2e.yml
 
       - name: Set up Node
         uses: actions/setup-node@v4
