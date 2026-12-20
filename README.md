@@ -5,31 +5,6 @@ Powered by [ClickHouse](https://clickhouse.com), [LibreChat](https://librechat.a
 
 Learn more at [clickhouse.ai](https://clickhouse.ai) and the [Agentic Data Stack blog](https://clickhouse.com/blog/the-agentic-data-stack).
 
-## One Click Deploy
-
-Want to skip the setup and jump straight into adding agentic analytics into your workflow? Choose a Railway template below to spin up a preconfigured instance of the Agentic Data Stack in the cloud.
-
-<table align="center">
-  <tr>
-    <th><div align="center">Langfuse OSS</div></th>
-    <th><div align="center">Langfuse Cloud</div></th>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://railway.com/deploy/agentic-data-stack-lite">
-        <img src="https://railway.com/button.svg" alt="Deploy on Railway">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://railway.com/deploy/agentic-data-stack-lite-langfuse-cloud">
-        <img src="https://railway.com/button.svg" alt="Deploy on Railway (Langfuse Cloud)">
-      </a>
-    </td>
-  </tr>
-</table>
-
-More details available in the [Deploy on Railway](#deploy-on-railway) section.
-
 ## Overview
 
 This project runs a fully self-hosted agentic analytics environment with Docker Compose. It connects a chat UI (LibreChat) to your data (ClickHouse) via MCP, with full LLM observability (Langfuse) — all in a single `docker compose up` command.
@@ -50,15 +25,6 @@ This project runs a fully self-hosted agentic analytics environment with Docker 
 | **Meilisearch** | Full-text search for LibreChat | `7700` |
 | **pgvector** | Vector database for RAG | `5433` |
 | **RAG API** | Retrieval-augmented generation service for LibreChat | `8001` |
-
-## Deploy on Railway
-
-One-click deploy of two "Lite" variants of the stack:
-
-- **Langfuse OSS** — Deploys LibreChat, the Admin Panel, Langfuse v3, and a ClickHouse MCP server pre-configured against the public ClickHouse demo cluster.
-- **Langfuse Cloud** — Deploys LibreChat, the Admin Panel, and ClickHouse MCP, and is pre-configured to send traces to your existing Langfuse Cloud (or other remote Langfuse) project.
-
-Both Railway templates skip Meilisearch, pgvector, and the RAG API for simplicity. The ClickHouse MCP server ships pointed at `sql-clickhouse.clickhouse.com` so you can chat with the public demo data immediately; the ClickHouse Cloud MCP is also wired up if you want to OAuth into your own Cloud account post-deploy. Prefer to self-host? See [Quick Start](#quick-start) below.
 
 ## Quick Start
 
