@@ -27,6 +27,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Test stack launch retries
+        run: bash scripts/tests/ci-launch-stack.sh
+
       - name: Generate .env
         run: bash scripts/generate-env.sh
 
@@ -51,7 +54,7 @@ jobs:
       # are running; it fails if any service is unhealthy or a one-shot exits
       # non-zero. This is the core "comes up cleanly" assertion.
       - name: Launch stack and wait for health
-        run: docker compose up -d --wait --wait-timeout 600
+        run: bash scripts/ci-launch-stack.sh
 
       - name: Validate running Langfuse target reconciliation
         run: |
